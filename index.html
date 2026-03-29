@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años</title>
+  <meta name="description" content="Invitación digital de XV Años." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="intro-screen" id="introScreen" aria-hidden="false">
+    <div class="intro-card glass-card">
+      <span class="intro-seal">Invitación VIP</span>
+      <p class="intro-overline" id="introOverline">Estás invitado</p>
+      <h1 class="intro-title" id="introName">Valeria</h1>
+      <p class="intro-date" id="introDate">15 • Agosto • 2026</p>
+      <p class="intro-copy" id="introMessage">Hay momentos inolvidables...</p>
+      <button class="btn btn-primary btn-xl" id="openInvitationBtn" type="button">Entrar a la magia</button>
+    </div>
+  </div>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Reproducir o pausar música">
+    <span id="musicIcon">▶</span>
+  </button>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <main class="site-wrapper hidden" id="siteWrapper">
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-ornament hero-ornament-top"></div>
+      <div class="container hero-content">
+        <p class="hero-kicker reveal" id="heroKicker">Celebra conmigo</p>
+        <div class="hero-monogram reveal" id="heroMonogram">V</div>
+        <h1 class="hero-title reveal" id="heroName">Valeria</h1>
+        <p class="hero-subtitle reveal" id="heroPhrase">Acompáñame a celebrar.</p>
+        <div class="hero-date-pill reveal">
+          <span id="heroReadableDate">Sábado 15 de agosto de 2026</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="#countdown" class="btn btn-outline">Descubrir más</a>
+          <a href="#rsvpSection" class="btn btn-soft">Confirmar asistencia</a>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator reveal"><span></span></div>
+    </section>
+
+    <section class="section section-light" id="countdown">
+      <div class="container centered narrow">
+        <p class="section-kicker reveal">La cuenta regresiva</p>
+        <h2 class="section-title reveal">Faltan</h2>
+        <p class="section-text reveal" id="countdownMessage">La magia comienza en...</p>
+        <div class="countdown-grid reveal" id="countdownGrid">
+          <div class="countdown-item"><span id="days">00</span><small>Días</small></div>
+          <div class="countdown-item"><span id="hours">00</span><small>Horas</small></div>
+          <div class="countdown-item"><span id="minutes">00</span><small>Minutos</small></div>
+          <div class="countdown-item"><span id="seconds">00</span><small>Segundos</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="storySection">
+      <div class="container section-grid section-grid-story">
+        <div class="story-copy reveal">
+          <p class="section-kicker" id="storyKicker">Mis XV</p>
+          <h2 class="section-title left" id="storyTitle">Un sueño hecho realidad</h2>
+          <p class="section-text left" id="storyText">Dejo atrás mi niñez...</p>
+        </div>
+        <div class="story-image-card reveal">
+          <img id="storyImage" src="assets/story.jpg" alt="Foto de la quinceañera" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="event">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Dónde y Cuándo</p>
+          <h2 class="section-title reveal">Mis Eventos</h2>
+          <p class="section-text reveal" id="eventIntroText">Será un honor...</p>
+        </div>
+        <div class="event-grid" id="eventCards"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="timelineSection">
+      <div class="container narrow">
+        <div class="section-header centered">
+          <p class="section-kicker reveal">Programa</p>
+          <h2 class="section-title reveal">Itinerario</h2>
+        </div>
+        <div class="timeline reveal" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="dressCodeSection">
+      <div class="container section-grid section-grid-dress">
+        <div class="dress-code-card reveal glass-card">
+          <p class="section-kicker" id="dressCodeKicker">Dress code</p>
+          <h2 class="section-title left" id="dressCodeTitle">Código de vestimenta</h2>
+          <p class="section-text left" id="dressCodeText">Formal</p>
+          <div class="dress-swatches" id="dressSwatches"></div>
+          <p class="dress-note" id="dressCodeNote">Nota especial...</p>
+        </div>
+        <div class="dress-image-card reveal">
+          <img id="dressCodeImage" src="assets/dresscode.jpg" alt="Vestimenta" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="gallerySection">
+      <div class="container centered">
+        <p class="section-kicker reveal">Mis recuerdos</p>
+        <h2 class="section-title reveal">Galería</h2>
+        <p class="section-text reveal" id="galleryIntroText">Un vistazo...</p>
+        <div class="gallery-grid reveal" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="giftsSection">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Opciones de regalo</p>
+          <h2 class="section-title reveal">Sugerencias</h2>
+          <p class="section-text reveal" id="giftsIntroText">El mejor regalo...</p>
+        </div>
+        <div class="gift-grid" id="giftGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="familySection">
+      <div class="container">
+        <div class="section-header centered narrow">
+          <p class="section-kicker reveal">Agradecimiento especial</p>
+          <h2 class="section-title reveal">Padres y Corte</h2>
+        </div>
+        <div class="family-grid" id="familyGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="rsvpSection">
+      <div class="container narrow centered">
+        <p class="section-kicker reveal">RSVP</p>
+        <h2 class="section-title reveal">Confirma tu asistencia</h2>
+        <p class="section-text reveal" id="rsvpText">Por favor, ayúdame a confirmar...</p>
+        <div class="rsvp-actions reveal">
+          <a class="btn btn-primary" id="primaryWhatsappButton" href="#" target="_blank" rel="noopener noreferrer">Confirmar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container centered narrow">
+        <p class="footer-monogram" id="footerMonogram">V</p>
+        <p class="footer-names" id="footerNames">Valeria</p>
+        <p class="footer-text" id="footerText">Gracias por ser parte de mi historia.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
+    <img id="lightboxImage" src="" alt="Vista ampliada" />
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
